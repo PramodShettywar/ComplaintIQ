@@ -9,6 +9,8 @@ effective_from: 2026-01-14
 source_url: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13273&Mode=0
 verification: search_extract
 categories: [all]
+applies_to:  # complaint issues each section may be cited for
+  "Internal Ombudsman review": ["Complaint not resolved or ignored"]
 ---
 ## Internal Ombudsman review
 Banks covered by the directions must automatically escalate complaints that are partly resolved or wholly rejected to their Internal Ombudsman before the final decision goes to the customer. The extract says banks with ten or more banking outlets are covered.

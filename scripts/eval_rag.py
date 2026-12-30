@@ -6,7 +6,7 @@ import json
 import re
 from datetime import date
 
-from complaintiq.config import get_settings
+from complaintiq.config import ROOT, get_settings
 from complaintiq.rag.index import get_index
 from complaintiq.rag.recommend import answer, grounded, recommend
 
@@ -55,7 +55,7 @@ def main() -> dict:
         cited += bool(a["grounded"] and grounded(a["answer"], a["sources"])[0])
     refused = [q for q in UNANSWERABLE if not answer(q, ON)["grounded"]]
     # Recommendations: each sentence must be copied from the source it cites
-    gold = json.loads((get_settings().artifacts_dir.parent / "tests" / "gold_complaints.json").read_text())
+    gold = json.loads((ROOT / "tests" / "gold_complaints.json").read_text())
     from complaintiq.taxonomy import ISSUES
     sent = bad = 0
     for g in gold:

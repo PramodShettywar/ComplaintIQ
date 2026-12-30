@@ -7,7 +7,7 @@ Makes one call per complaint (48 calls), which costs money on a paid provider.
 import json
 import sys
 
-from complaintiq.config import get_settings
+from complaintiq.config import ROOT, get_settings
 from complaintiq.nlp import llm
 from complaintiq.taxonomy import ISSUES
 
@@ -16,7 +16,7 @@ def main() -> None:
     if not llm.enabled():
         sys.exit("Set CIQ_LLM_PROVIDER first. See .env.example.")
     art = get_settings().artifacts_dir
-    gold = json.loads((art.parent / "tests" / "gold_complaints.json").read_text())
+    gold = json.loads((ROOT / "tests" / "gold_complaints.json").read_text())
     issue = cat = failed = 0
     for g in gold:
         try:

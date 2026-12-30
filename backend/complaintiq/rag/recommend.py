@@ -12,7 +12,6 @@ from .index import get_index, tokens
 
 log = logging.getLogger(__name__)
 _SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"'₹])")
-MIN_SCORE = .30
 
 
 def _sentences(text: str) -> list[str]:
@@ -48,7 +47,8 @@ def recommend(text: str, category: str | None, issue: str | None, missing: list[
     sop = [h for h in ix.search(f"{issue or ''} {text[:300]}", 6, category, on, "INTERNAL_SYNTHETIC") if h["document_id"] not in {"CIQ-SOP-01", "CIQ-SOP-10"}][:2]
     if category == "Unauthorised Transactions" and not any(h["section"] == "Liability decision" for h in sop):
         sop = sop[:1] + [h for h in ix.search("liability decision fraud report", 6, category, on, "INTERNAL_SYNTHETIC") if h["section"] == "Liability decision"][:1]
-    reg = [h for h in ix.search(query, 8, category, on, "RBI") if h["score"] >= MIN_SCORE and h["similarity"] >= .2][:3]
+    # Similar wording is not enough for a rule: a section is cited only for the issues it was approved for (applies_to)
+    reg = ix.search(query, 3, category, on, "RBI", issue) if issue else []
     remedy = ix.search("draft reply trained employee reviews and sends", 1, None, on, "INTERNAL_SYNTHETIC")
     sources, steps, guidance = [], [], []
 
@@ -73,11 +73,11 @@ def recommend(text: str, category: str | None, issue: str | None, missing: list[
     if not confident:
         unc.append("Classification confidence is low, so the retrieved guidance may not fit. A person should confirm the category first.")
     if not reg:
-        unc.append("No regulatory passage in the knowledge base matched this complaint closely. Check rbi.org.in before stating any customer entitlement.")
+        unc.append("No regulatory passage in the knowledge base covers this issue. Check rbi.org.in before stating any customer entitlement.")
     if any(h["verification"] == "search_extract" for h in reg):
         unc.append("Some RBI passages come from search extracts of the official page. Confirm the wording at the source link before relying on them.")
     for m, _ in ix.documents:
-        if m.get("status") == "approved" and m["authority"] == "RBI" and m["effective_from"] and on < m["effective_from"] <= on + timedelta(days=60) and category in (m.get("categories") or []):
+        if m.get("status") == "approved" and m["authority"] == "RBI" and m["effective_from"] and on < m["effective_from"] <= on + timedelta(days=60) and any(issue in v for v in (m.get("applies_to") or {}).values()):
             unc.append(f"A new rule starts on {m['effective_from']}: {m['title']}. Which rule applies depends on the transaction date.")
     first = next((s for s in steps), None)
     summary = f"Start with this step: {first['text']} [{first['citation']}]" if first else "No approved procedure matched this complaint. Send it to a specialist."

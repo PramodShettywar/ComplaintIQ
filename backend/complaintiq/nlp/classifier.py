@@ -31,6 +31,9 @@ def make_tfidf_svm(c: float = .3):
                          CalibratedClassifierCV(LinearSVC(C=c, class_weight="balanced"), cv=3, n_jobs=3))
 
 
+_FILLER = set(" a an the i my me we our you your he she it is was were be been am are has have had do did to of in on at by for from and or but that this with as so if got not no any some".split(" "))
+
+
 class TransformerClassifier:
     """MiniLM encoder fine-tuned with a linear head (mean pooling, class-weighted loss)."""
 
@@ -168,7 +171,7 @@ class ComplaintClassifier:
         seen, out = set(), []
         for i in np.argsort(-(p[0] - p[1:])):
             w, d = words[i].strip(".,!?'\"").lower(), float(p[0] - p[1 + i])
-            if d > .002 and w and w not in seen:
+            if d > .002 and w not in _FILLER and w not in seen:
                 seen.add(w)
                 out.append({"word": w, "impact": round(d, 4)})
         return out[:top]

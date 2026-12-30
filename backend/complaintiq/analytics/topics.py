@@ -7,6 +7,11 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from ..nlp.preprocess import normalise
 from .rootcause import _STOP
 
+# Greetings, emotion and filler words describe tone, not the banking topic. Tone is measured by nlp/sentiment.py
+_TONE = set("""sir madam dear team manager respected hello please kindly needful request requesting regards thank thanks help advise next step lawyer police tired frustrated furious disgusted pathetic nonsense worst ever
+absolutely ridiculous shameful unacceptable annoying cheating worried scared tense hard earned poor really very nothing moves people running pillar post enough following had what how why does did through tomorrow today
+emergency urgent immediately hospital fees treatment sending send complaint complained complain reminder again same issue problem still yet waiting since days day week month reference number branch""".split())
+
 
 def npmi(words: list[list[str]], binary, vocab: dict) -> float:
     n, sc = binary.shape[0], []
@@ -21,9 +26,9 @@ def npmi(words: list[list[str]], binary, vocab: dict) -> float:
     return float(np.mean(sc)) if n else 0.0
 
 
-def model(df: pd.DataFrame, ks=(8, 12, 16, 20), sample: int = 12000, seed: int = 0) -> dict:
+def model(df: pd.DataFrame, ks=(12, 16, 20, 24), sample: int = 12000, seed: int = 0) -> dict:
     d = df.sample(min(sample, len(df)), random_state=seed)
-    tv = TfidfVectorizer(preprocessor=normalise, stop_words=list(_STOP), min_df=min(10, max(1, len(d) // 200)), max_df=.4, max_features=6000, token_pattern=r"(?u)\b[a-z]{3,}\b")
+    tv = TfidfVectorizer(preprocessor=normalise, stop_words=list(_STOP | _TONE), min_df=min(10, max(1, len(d) // 200)), max_df=.4, max_features=6000, token_pattern=r"(?u)\b[a-z]{3,}\b")
     x = tv.fit_transform(d["text"])
     names, best, tried = tv.get_feature_names_out(), None, []
     for k in ks:

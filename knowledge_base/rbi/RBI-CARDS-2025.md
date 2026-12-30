@@ -9,6 +9,9 @@ effective_from: 2025-11-28
 source_url: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155
 verification: search_extract
 categories: [Credit Cards, Debit Cards]
+applies_to:  # complaint issues each section may be cited for
+  "Credit card closure": ["Credit card closure delayed"]
+  "Billing disputes": ["Incorrect credit card billing"]
 ---
 ## Credit card closure
 A request to close a credit card is to be honoured within seven working days, provided the cardholder has paid all dues. A penalty of Rs 500 per calendar day of delay applied under earlier card directions; confirm that it is in the current text.

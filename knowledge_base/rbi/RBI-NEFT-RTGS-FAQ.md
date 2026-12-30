@@ -9,6 +9,9 @@ effective_from: 2024-09-01
 source_url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=60
 verification: search_extract
 categories: [Fund Transfers]
+applies_to:  # complaint issues each section may be cited for
+  "NEFT credit or return time": ["NEFT or RTGS credit delayed"]
+  "RTGS credit time": ["NEFT or RTGS credit delayed"]
 ---
 ## NEFT credit or return time
 The destination bank credits the beneficiary, or returns the NEFT payment, within two hours of batch settlement. For delay it pays penal interest at the LAF repo rate plus two per cent for the period of delay.

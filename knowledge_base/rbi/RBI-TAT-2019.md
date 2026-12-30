@@ -9,6 +9,11 @@ effective_from: 2019-10-15
 source_url: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11693&Mode=0
 verification: search_extract
 categories: [UPI Payments, Fund Transfers, ATM Services, Debit Cards]
+applies_to:  # complaint issues each section may be cited for
+  "UPI merchant payment debited but not confirmed": ["UPI debited but beneficiary not credited", "UPI refund delayed"]
+  "IMPS debited but beneficiary not credited": ["IMPS failed but amount debited"]
+  "ATM cash not dispensed": ["ATM cash not dispensed but debited"]
+  "Compensation without a claim": ["UPI debited but beneficiary not credited", "UPI refund delayed", "IMPS failed but amount debited", "ATM cash not dispensed but debited"]
 ---
 ## UPI merchant payment debited but not confirmed
 For a UPI payment to a merchant where the account is debited but the merchant gets no confirmation, the circular sets auto-reversal within T+5 days. After that, compensation is Rs 100 per day of delay.

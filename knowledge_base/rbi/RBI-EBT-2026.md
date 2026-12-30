@@ -9,6 +9,10 @@ effective_from: 2027-01-01
 source_url: https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543
 verification: search_extract
 categories: [Unauthorised Transactions, UPI Payments, Credit Cards, Debit Cards, Net & Mobile Banking]
+applies_to:  # complaint issues each section may be cited for
+  "Burden of proof and loss after reporting": ["Unauthorised UPI or online debit", "Unauthorised card transaction", "Phishing or OTP fraud", "Account takeover or SIM swap"]
+  "Third-party breach": ["Unauthorised UPI or online debit", "Unauthorised card transaction", "Phishing or OTP fraud", "Account takeover or SIM swap"]
+  "When the new liability rules start": ["Unauthorised UPI or online debit", "Unauthorised card transaction", "Phishing or OTP fraud", "Account takeover or SIM swap"]
 ---
 ## When the new liability rules start
 The amended Responsible Business Conduct directions on fraudulent electronic banking transactions apply from 1 January 2027. For earlier transactions, check the framework in force on the transaction date.

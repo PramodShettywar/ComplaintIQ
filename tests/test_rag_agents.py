@@ -141,3 +141,14 @@ def test_assistant_count_matches_the_database(built):
     d = store.ops_frame()
     n = int(((d.category == "Loans") & d.pending).sum())
     assert ask("How many loan complaints are pending?")["answer"].startswith(f"{n:,} complaints match")
+
+
+def test_rules_are_cited_only_for_approved_issues(ix):
+    from complaintiq.rag.recommend import recommend
+    from complaintiq.taxonomy import ISSUES
+    for m, _ in ix.documents:  # every mapping must point at a real issue
+        assert all(i in ISSUES for v in (m.get("applies_to") or {}).values() for i in v)
+    r = recommend("My debit card is blocked", "Debit Cards", "Debit card blocked or not working", on=ON)
+    assert not r["regulatory_guidance"] and any("No regulatory passage" in u for u in r["uncertainties"])
+    r = recommend("ATM gave no cash but debited 5000", "ATM Services", "ATM cash not dispensed but debited", on=ON)
+    assert {s["document_id"] for s in r["sources"] if s["authority"] == "RBI"} == {"RBI-TAT-2019", "RBI-DPCP-2026"}

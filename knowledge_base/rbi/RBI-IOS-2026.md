@@ -9,6 +9,9 @@ effective_from: 2026-07-01
 source_url: https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3407
 verification: search_extract
 categories: [all]
+applies_to:  # complaint issues each section may be cited for
+  "What the Ombudsman scheme covers": ["Complaint not resolved or ignored"]
+  "Complain to the bank first": ["Complaint not resolved or ignored"]
 ---
 ## What the Ombudsman scheme covers
 The Reserve Bank - Integrated Ombudsman Scheme, 2026 took effect on 1 July 2026 and replaced the 2021 scheme. It gives customers of regulated entities a free way to raise complaints about a deficiency in service. There is no limit on the amount in dispute.

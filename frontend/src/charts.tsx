@@ -30,11 +30,11 @@ export function TimeChart({ data, x, series, fmtX = (s) => s, fmtY = compact, he
               <YAxis tick={tick} axisLine={false} tickLine={false} tickFormatter={fmtY} width={56} />
               <Tooltip cursor={{ stroke: 'var(--ink3)', strokeWidth: 1, fill: 'var(--sunken)', fillOpacity: 0.5 }} contentStyle={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 6, fontSize: 13, color: 'var(--ink)' }} itemStyle={{ color: 'var(--ink)' }}
                 labelFormatter={(l) => fmtX(String(l))} formatter={(v: unknown, n: unknown) => [Array.isArray(v) ? `${fmtY(Number(v[0]))} – ${fmtY(Number(v[1]))}` : fmtY(Number(v)), String(n)]} />
-              {(series.length > 1 || band) && <Legend iconSize={10} wrapperStyle={{ fontSize: 13 }} formatter={(v) => <span style={{ color: 'var(--ink2)' }}>{v}</span>} />}
-              {band && <Area dataKey="_band" name={band.name} stroke="none" fill="var(--s1)" fillOpacity={0.14} isAnimationActive={false} />}
+              {(series.length > 1 || band) && <Legend iconSize={14} itemSorter={null} wrapperStyle={{ fontSize: 13 }} formatter={(v) => <span style={{ color: 'var(--ink2)' }}>{v}</span>} />}
+              {band && <Area dataKey="_band" name={band.name} stroke="none" fill="var(--s1)" fillOpacity={0.14} legendType="square" isAnimationActive={false} />}
               {series.map((s, i) => s.kind === 'bar'
-                ? <Bar key={s.key} dataKey={s.key} name={s.name} fill={s.color} stackId={s.stack} maxBarSize={24} stroke="var(--surface)" strokeWidth={s.stack ? 1 : 0} radius={!s.stack || i === series.length - 1 ? [4, 4, 0, 0] : 0} isAnimationActive={false} />
-                : <Line key={s.key} dataKey={s.key} name={s.name} stroke={s.color} strokeWidth={2} strokeDasharray={s.dash ? '6 4' : undefined} dot={false} activeDot={{ r: 4, stroke: 'var(--surface)', strokeWidth: 2 }} type="monotone" isAnimationActive={false} />)}
+                ? <Bar key={s.key} dataKey={s.key} name={s.name} fill={s.color} stackId={s.stack} maxBarSize={24} stroke="var(--surface)" strokeWidth={s.stack ? 1 : 0} legendType="square" radius={!s.stack || i === series.length - 1 ? [4, 4, 0, 0] : 0} isAnimationActive={false} />
+                : <Line key={s.key} dataKey={s.key} name={s.name} stroke={s.color} strokeWidth={2} strokeDasharray={s.dash ? '6 4' : undefined} dot={false} activeDot={{ r: 4, stroke: 'var(--surface)', strokeWidth: 2 }} type="monotone" legendType="plainline" isAnimationActive={false} />)}
               {refLine && <ReferenceLine x={refLine.x} y={refLine.y} stroke="var(--ref)" strokeWidth={1.5} strokeDasharray="6 4" label={{ value: refLine.label, fontSize: 12, fill: 'var(--ink2)', position: 'insideTopLeft' }} />}
             </ComposedChart>
           </ResponsiveContainer>

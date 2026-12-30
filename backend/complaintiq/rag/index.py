@@ -83,8 +83,8 @@ class KnowledgeIndex:
                     s[i] += math.log(1 + (n - self.df[t] + .5) / (self.df[t] + .5)) * f * 2.2 / (f + 1.2 * (.25 + .75 * ln / self.avg))
         return s
 
-    def search(self, query: str, k: int = 5, category: str | None = None, on: date | None = None, authority: str | None = None) -> list[dict]:
-        """Ranked chunks. `on` drops rules that were not in force that day."""
+    def search(self, query: str, k: int = 5, category: str | None = None, on: date | None = None, authority: str | None = None, issue: str | None = None) -> list[dict]:
+        """Ranked chunks. `on` drops rules that were not in force that day; `issue` keeps only sections approved for that issue."""
         b = self._bm25(tokens(query))
         dense = self.emb @ get_embedder().encode([query], max_len=256)[0]
         score = .5 * b / max(b.max(), 1e-9) + .5 * np.clip(dense, 0, 1)
@@ -93,6 +93,8 @@ class KnowledgeIndex:
             c = self.chunks[i]
             m, sc = c.doc, float(score[i])
             if authority and m["authority"] != authority:
+                continue
+            if issue and issue not in (m.get("applies_to") or {}).get(c.section, []):
                 continue
             if on and ((m["effective_from"] and on < m["effective_from"]) or (m["effective_to"] and on > m["effective_to"])):
                 continue

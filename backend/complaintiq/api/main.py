@@ -490,6 +490,10 @@ DIST = ROOT / "frontend" / "dist"
 if (DIST / "index.html").exists():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 
+    @app.get("/favicon.svg", include_in_schema=False)
+    def favicon():
+        return FileResponse(DIST / "favicon.svg")
+
     @app.get("/{path:path}", include_in_schema=False)
     def spa(path: str):
         if path.startswith("api/"):

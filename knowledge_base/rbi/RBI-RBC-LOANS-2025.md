@@ -9,6 +9,9 @@ effective_from: 2025-11-28
 source_url: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140
 verification: search_extract
 categories: [Loans]
+applies_to:  # complaint issues each section may be cited for
+  "Release of property documents after loan closure": ["Loan closure or NOC not issued"]
+  "Penal charges": ["Loan interest or foreclosure charge dispute"]
 ---
 ## Release of property documents after loan closure
 Original movable and immovable property documents are to be released within 30 days after full repayment or settlement of the loan. If the delay is the lender's fault, compensation is Rs 5,000 for each day of delay. The rule was first issued in circular DoR.MCS.REC.38/01.01.001/2023-24 of 13 September 2023.
