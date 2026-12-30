@@ -38,14 +38,15 @@ class TransformerClassifier:
         self.base, self.classes_, self.max_len = Path(base), classes, max_len
         self._net = self._tok = None
 
-    def _build(self, n: int):
+    def _build(self, n: int, pretrained: bool = True):
         import torch
-        from transformers import AutoModel, AutoTokenizer
+        from transformers import AutoConfig, AutoModel, AutoTokenizer
 
         class Net(torch.nn.Module):
             def __init__(s, base):
                 super().__init__()
-                s.enc = AutoModel.from_pretrained(str(base), add_pooling_layer=False)
+                s.enc = (AutoModel.from_pretrained(str(base), add_pooling_layer=False) if pretrained
+                         else AutoModel.from_config(AutoConfig.from_pretrained(str(base)), add_pooling_layer=False))
                 s.drop, s.head = torch.nn.Dropout(.1), torch.nn.Linear(s.enc.config.hidden_size, n)
 
             def forward(s, enc):
@@ -100,15 +101,18 @@ class TransformerClassifier:
     def save(self, d: Path):
         import torch
         d.mkdir(parents=True, exist_ok=True)
-        torch.save(self._net.state_dict(), d / "model.pt")
+        # Half precision halves the file size; weights return to 32-bit on load. Config and tokenizer make the folder self-contained.
+        torch.save({k: v.half() if v.is_floating_point() else v for k, v in self._net.state_dict().items()}, d / "model.pt")
+        self._net.enc.config.save_pretrained(d)
+        self._tok.save_pretrained(d)
         (d / "meta.json").write_text(json.dumps({"classes": self.classes_, "max_len": self.max_len}))
 
     @classmethod
-    def load(cls, d: Path, base: Path):
+    def load(cls, d: Path):
         import torch
         meta = json.loads((d / "meta.json").read_text())
-        m = cls(base, meta["classes"], meta["max_len"])
-        m._build(len(meta["classes"]))
+        m = cls(d, meta["classes"], meta["max_len"])
+        m._build(len(meta["classes"]), pretrained=False)
         m._net.load_state_dict(torch.load(d / "model.pt", weights_only=True))
         m._net.eval()
         return m
@@ -132,8 +136,7 @@ class ComplaintClassifier:
         self.info = json.loads(sel.read_text())
         self.name = self.info["model"]
         if self.name == "minilm_finetuned":
-            from .embeddings import minilm_dir
-            self.model = TransformerClassifier.load(s.models_dir / "issue_minilm", minilm_dir())
+            self.model = TransformerClassifier.load(s.models_dir / "issue_minilm")
         else:
             self.model = joblib.load(s.models_dir / f"issue_{self.name}.joblib")
         self.classes = list(self.model.classes_)

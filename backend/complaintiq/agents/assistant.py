@@ -11,6 +11,7 @@ from .. import store
 from ..nlp import llm
 from ..priority import PRIORITIES
 from ..rag.recommend import answer as kb_answer
+from ..rag.recommend import numbers
 from ..taxonomy import CATEGORIES, ISSUES
 
 _CAT = {"UPI Payments": r"\bupi\b|gpay|phonepe", "Fund Transfers": r"neft|rtgs|imps|fund transfer", "Unauthorised Transactions": r"unauthori[sz]ed|fraud|phishing", "Credit Cards": r"credit cards?", "Debit Cards": r"debit cards?",
@@ -121,8 +122,7 @@ def ask(question: str) -> dict:
 def _polish(question: str, res: dict) -> None:
     try:
         t = llm.complete("Rewrite the answer clearly in at most 4 sentences for a bank operations manager. Use only facts in the answer and table. Do not add numbers or causes.", f"Question: {question}\nAnswer: {res['answer']}\nTable: {res.get('table')}", None, 2000)
-        facts = re.sub(r"[,\s]", "", f"{res['answer']} {res.get('table')}")
-        if all(n.replace(",", "").rstrip(".") in facts for n in re.findall(r"\d[\d,.]*", t)):
+        if numbers(t) <= numbers(f"{res['answer']} {res.get('table')}"):
             res |= {"answer": t.strip(), "mode": "llm_grounded"}
     except llm.LLMUnavailable:
         pass

@@ -1,0 +1,10 @@
+.git
+.env
+**/__pycache__
+**/node_modules
+frontend/dist
+data/raw
+data/processed/*.parquet
+data/*.db*
+logs
+models/minilm*

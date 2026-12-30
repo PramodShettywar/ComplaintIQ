@@ -45,7 +45,7 @@ def cluster(df: pd.DataFrame, emb: np.ndarray, seed: int = 0) -> tuple[np.ndarra
     end = df["submitted_at"].max()
     for cat in sorted(set(cats)):
         idx = np.nonzero(cats == cat)[0]
-        if len(idx) < 30:
+        if len(idx) < 40:
             continue
         x = emb[idx]
         sub = rng.choice(len(idx), min(1500, len(idx)), replace=False)

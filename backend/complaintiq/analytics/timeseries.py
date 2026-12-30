@@ -26,7 +26,7 @@ def _holt_winters(y: pd.Series, h: int) -> np.ndarray:
 
 def _feat(ix: pd.DatetimeIndex, t0: pd.Timestamp) -> np.ndarray:
     t = np.asarray((ix - t0).days, float) / 365
-    return np.column_stack([t] + [ix.dayofweek == d for d in range(6)] + [ix.day <= 5]).astype(float)
+    return np.column_stack([t] + [ix.day_of_week == d for d in range(6)] + [ix.day <= 5]).astype(float)
 
 
 def _clip(y: pd.Series) -> pd.Series:

@@ -1,0 +1,21 @@
+{
+ "n": 26,
+ "hit_rate_at_1": 0.9230769230769231,
+ "hit_rate_at_3": 1.0,
+ "mrr_at_5": 0.955,
+ "answers_with_valid_citations": 0.9615384615384616,
+ "misses": [],
+ "unanswerable": {
+  "n": 6,
+  "refused": 5,
+  "wrongly_answered": [
+   "What is the home loan interest rate at my bank today?"
+  ]
+ },
+ "recommendations": {
+  "complaints": 48,
+  "sentences": 552,
+  "sentences_not_in_cited_source": 0
+ },
+ "note": "Questions were written by the same author as the documents, so real questions will do worse."
+}

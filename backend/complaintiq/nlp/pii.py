@@ -54,6 +54,9 @@ _PATTERNS: list[tuple[str, re.Pattern, "callable | None"]] = [
 ]
 
 
+_REFERENCE = re.compile(r"(?i)\b(?:utr|rrn|ref(?:erence)?|txn|transaction)\b[^\d\n]{0,12}$")
+
+
 def detect(text: str) -> list[Finding]:
     out: list[Finding] = []
     for kind, pat, check in _PATTERNS:
@@ -62,6 +65,8 @@ def detect(text: str) -> list[Finding]:
             a, b = m.span(g)
             if check and not check(m.group(g)):
                 continue
+            if kind == "ACCOUNT" and not g and _REFERENCE.search(text[max(0, a - 30):a]):
+                continue  # payment references are needed to investigate and do not identify the customer
             if any(a < f.end and b > f.start for f in out):
                 continue
             out.append(Finding(kind, a, b))

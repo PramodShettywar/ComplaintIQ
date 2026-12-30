@@ -25,14 +25,18 @@ def _rank(sents: list[str], query: str, k: int) -> list[str]:
     return [sents[i] for i in sorted(order[:k])]
 
 
+def numbers(text: str) -> set[str]:
+    return {n.replace(",", "") for n in re.findall(r"\d+(?:,\d+)*(?:\.\d+)?", text)}
+
+
 def grounded(answer: str, sources: list[dict]) -> tuple[bool, str]:
     """Check that citations exist and every number appears in the cited material."""
     cites = {int(x) for x in re.findall(r"\[(\d+)\]", answer)}
     if not cites or not cites <= {s["n"] for s in sources}:
         return False, "missing or unknown citation"
-    corpus = re.sub(r"[,\s]", "", " ".join(s["text"] for s in sources))
-    for num in re.findall(r"\d[\d,]*(?:\.\d+)?", re.sub(r"\[\d+\]", "", answer)):
-        if num.replace(",", "") not in corpus:
+    known = numbers(" ".join(s["text"] for s in sources))
+    for num in numbers(re.sub(r"\[\d+\]", "", answer)):
+        if num not in known:
             return False, f"number {num} is not in the sources"
     return True, "ok"
 

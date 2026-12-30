@@ -21,7 +21,7 @@ def features(df: pd.DataFrame, levels: dict[str, list[str]], backlog: pd.Series 
         x[c] = pd.Categorical(df[c], categories=levels[c]).codes.astype(float)
         x.loc[x[c] < 0, c] = np.nan
     x["amount_log"] = np.log1p(df["amount"].astype(float))
-    x["dow"], x["month_start"] = df.submitted_at.dt.dayofweek, (df.submitted_at.dt.day <= 5).astype(int)
+    x["dow"], x["month_start"] = df.submitted_at.dt.day_of_week, (df.submitted_at.dt.day <= 5).astype(int)
     x["is_repeat"], x["dissatisfaction"], x["priority_score"] = df.is_repeat.astype(int), df.dissatisfaction, df.priority_score
     x["backlog"] = backlog if backlog is not None else np.nan
     return x[CAT + NUM].astype(float)

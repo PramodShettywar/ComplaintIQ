@@ -64,6 +64,8 @@ class KnowledgeIndex:
             for sec in re.split(r"(?m)^## ", body):
                 if sec.strip():
                     title, _, text = sec.partition("\n")
+                    if title.strip() == "Verification status":  # about the document itself, not guidance
+                        continue
                     c = Chunk(meta, title.strip(), text.strip())
                     c.toks = Counter(tokens(f"{meta['title']} {title} {title} {text}"))
                     self.chunks.append(c)
