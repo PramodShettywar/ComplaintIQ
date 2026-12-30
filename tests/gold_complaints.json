@@ -1,0 +1,479 @@
+[
+ {
+  "id": "GOLD-01",
+  "text": "Yesterday evening I paid 2,450 rupees to a petrol pump using PhonePe. The pump attendant's machine never beeped so I had to pay again in cash. My passbook shows the first payment has left my account.",
+  "issue": "UPI debited but beneficiary not credited",
+  "sentiment": "neutral",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-02",
+  "text": "Sent Rs 18,000 to my sister on Google Pay for her fees. App says completed, she has checked with her bank and there is nothing. Tomorrow is the last date at her college!",
+  "issue": "UPI debited but beneficiary not credited",
+  "sentiment": "negative",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-03",
+  "text": "It has been three weeks since a UPI payment of ₹3,999 to an online store failed. Store says ask your bank for the refund. Bank says ask the store. I'm fed up.",
+  "issue": "UPI refund delayed",
+  "sentiment": "negative",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-04",
+  "text": "Train ticket booking by UPI failed on 12 December and I still have not got my refund of Rs 1,860.",
+  "issue": "UPI refund delayed",
+  "sentiment": "neutral",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-05",
+  "text": "Every time I scan a QR code I get 'issuer bank not available'. Other bank's UPI on the same phone works fine.",
+  "issue": "UPI transaction declined",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-06",
+  "text": "I bought a new handset last week and now I can't get UPI registered on it. It keeps failing at the SMS step.",
+  "issue": "UPI PIN or registration failure",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-07",
+  "text": "NEFT of Rs 2,75,000 to my contractor was sent on Monday. It is Thursday and he has not been credited. Work at my house has stopped.",
+  "issue": "NEFT or RTGS credit delayed",
+  "sentiment": "neutral",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-08",
+  "text": "Our firm sent an RTGS of 12 lakh to a vendor and their bank has no trace of it. Please share the status with UTR.",
+  "issue": "NEFT or RTGS credit delayed",
+  "sentiment": "neutral",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-09",
+  "text": "IMPS to my son's hostel account gave an error message but 9,500 has been taken out of my balance. No reversal so far.",
+  "issue": "IMPS failed but amount debited",
+  "sentiment": "neutral",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-10",
+  "text": "I typed the last digit of the account number wrong and Rs 40,000 has gone to some stranger. Kindly help me get it back.",
+  "issue": "Transfer sent to wrong account",
+  "sentiment": "neutral",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-11",
+  "text": "Trying to add my landlord as a payee since two days, the site gives invalid IFSC although I copied it from his cheque.",
+  "issue": "Beneficiary addition failure",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-12",
+  "text": "At 2 am there were four UPI debits totalling Rs 96,000 from my savings account. I was asleep. I never shared any PIN. Block my account immediately!",
+  "issue": "Unauthorised UPI or online debit",
+  "sentiment": "negative",
+  "priorities": [
+   "Critical"
+  ]
+ },
+ {
+  "id": "GOLD-13",
+  "text": "Rs 499 has been debited online towards some gaming site. I don't play games and did not authorise this.",
+  "issue": "Unauthorised UPI or online debit",
+  "sentiment": "neutral",
+  "priorities": [
+   "Critical",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-14",
+  "text": "My debit card is in my purse, but someone has swiped 62,300 at a jewellery shop in Dubai. I have never been out of India.",
+  "issue": "Unauthorised card transaction",
+  "sentiment": "negative",
+  "priorities": [
+   "Critical"
+  ]
+ },
+ {
+  "id": "GOLD-15",
+  "text": "There is a credit card transaction of USD 210 on a foreign website that I have not made. No OTP came to me.",
+  "issue": "Unauthorised card transaction",
+  "sentiment": "neutral",
+  "priorities": [
+   "Critical",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-16",
+  "text": "A man called saying he is from the bank's KYC cell and my account will be closed. I read out the OTP and lost 1,20,000. I am a widow and this was all my savings.",
+  "issue": "Phishing or OTP fraud",
+  "sentiment": "negative",
+  "priorities": [
+   "Critical"
+  ]
+ },
+ {
+  "id": "GOLD-17",
+  "text": "I searched for the bank helpline on the internet, the person who answered made me download AnyDesk and Rs 35,000 got transferred.",
+  "issue": "Phishing or OTP fraud",
+  "sentiment": "negative",
+  "priorities": [
+   "Critical"
+  ]
+ },
+ {
+  "id": "GOLD-18",
+  "text": "My mobile went out of network on Saturday. On Sunday I learnt that a duplicate SIM was taken in my name and Rs 4 lakh was moved out of my account.",
+  "issue": "Account takeover or SIM swap",
+  "sentiment": "negative",
+  "priorities": [
+   "Critical"
+  ]
+ },
+ {
+  "id": "GOLD-19",
+  "text": "The same grocery bill of 3,275 has been posted two times in my credit card statement for November.",
+  "issue": "Incorrect credit card billing",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-20",
+  "text": "I cleared my full card outstanding on the 3rd and even then you have levied interest and late payment fee. This is ridiculous.",
+  "issue": "Incorrect credit card billing",
+  "sentiment": "negative",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-21",
+  "text": "I have asked for my credit card to be cancelled on four separate calls. It is still open and now you billed me the annual fee.",
+  "issue": "Credit card closure delayed",
+  "sentiment": "negative",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-22",
+  "text": "The 10% cashback offer on my credit card for the Diwali sale has not been posted. Could you please check?",
+  "issue": "Credit card rewards or cashback missing",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-23",
+  "text": "Courier company says my new credit card was undelivered and sent back. Nobody contacted me. Please send it again.",
+  "issue": "Credit card delivery or activation issue",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-24",
+  "text": "Embarrassing moment today at the supermarket, my debit card was declined twice even with 30,000 in the account.",
+  "issue": "Debit card declined at merchant",
+  "sentiment": "negative",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-25",
+  "text": "My ATM card has been blocked by the bank and I got no message about it. I need it unblocked.",
+  "issue": "Debit card blocked or not working",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-26",
+  "text": "My debit card expired in October. I was told a new one will come by post but nothing has arrived till now.",
+  "issue": "Debit card replacement delayed",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-27",
+  "text": "Home loan was sanctioned on 5 November, builder's demand letter submitted, still the bank has not released the payment. Builder is charging me interest for delay.",
+  "issue": "Loan disbursement delayed",
+  "sentiment": "negative",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-28",
+  "text": "This month two instalments of 14,850 each were taken for my car loan. I have only one loan. Please return the extra one.",
+  "issue": "EMI deducted twice or incorrectly",
+  "sentiment": "neutral",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-29",
+  "text": "I finished paying my housing loan in August. Till today the branch has not handed over my original property documents.",
+  "issue": "Loan closure or NOC not issued",
+  "sentiment": "neutral",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-30",
+  "text": "My floating rate home loan has gone from 8.4 to 9.6 percent and nobody informed me about the reset.",
+  "issue": "Loan interest or foreclosure charge dispute",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-31",
+  "text": "Collection agents came to my office and shouted at me in front of my manager because of one missed EMI. They also phone my mother daily and threaten her.",
+  "issue": "Loan recovery agent harassment",
+  "sentiment": "negative",
+  "priorities": [
+   "High",
+   "Critical"
+  ]
+ },
+ {
+  "id": "GOLD-32",
+  "text": "I handed over my Aadhaar and PAN copies at the branch a month ago, but every login still asks me to update KYC.",
+  "issue": "KYC update pending",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-33",
+  "text": "Without any warning my salary account has been put on hold for KYC. I can't withdraw money for my daughter's hospital bill.",
+  "issue": "Account frozen due to KYC",
+  "sentiment": "negative",
+  "priorities": [
+   "High",
+   "Critical"
+  ]
+ },
+ {
+  "id": "GOLD-34",
+  "text": "I completed the video KYC for a new savings account two weeks ago. No account number, no email, nothing.",
+  "issue": "Account opening delayed",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-35",
+  "text": "Branch officer returned my KYC form saying signature and Aadhaar address do not match, but did not tell me what to submit instead.",
+  "issue": "KYC document rejected",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-36",
+  "text": "After yesterday's update your mobile app closes as soon as I enter my MPIN. I use Android 14.",
+  "issue": "Mobile app crash or login failure",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-37",
+  "text": "Net banking has not been opening since 9 am. I have salaries of twelve employees to pay today.",
+  "issue": "Net banking outage",
+  "sentiment": "negative",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-38",
+  "text": "I am not getting any OTP on my phone, so I can't complete any payment. Normal SMS are coming.",
+  "issue": "OTP not received",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-39",
+  "text": "Forgot my internet banking password. The reset page says details do not match though I entered everything as per passbook.",
+  "issue": "Digital profile or password reset issue",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-40",
+  "text": "Went to withdraw 10,000 at the station ATM. The machine made a sound but no cash came. SMS says 10,000 debited.",
+  "issue": "ATM cash not dispensed but debited",
+  "sentiment": "neutral",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-41",
+  "text": "ATM gave me only 6,000 when I had asked for 8,000 and the full 8,000 is cut from my account.",
+  "issue": "ATM partial cash dispensed",
+  "sentiment": "neutral",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-42",
+  "text": "Your ATM in our market has had no cash for ten days. The nearest other one is 7 km away.",
+  "issue": "ATM card captured or out of service",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-43",
+  "text": "You have taken 590 rupees as penalty for low balance from my student account which is supposed to be zero balance.",
+  "issue": "Minimum balance penalty dispute",
+  "sentiment": "neutral",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-44",
+  "text": "There is an entry of 885 called 'VAS chg' in my statement. I never subscribed to anything and the branch has no idea what it is. Stop looting customers.",
+  "issue": "Undisclosed service charge",
+  "sentiment": "negative",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-45",
+  "text": "I raised a complaint in October, reference CR55512345. It was closed twice with a standard reply and my issue is exactly where it was. If this continues I will write to the Ombudsman.",
+  "issue": "Complaint not resolved or ignored",
+  "sentiment": "negative",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-46",
+  "text": "The lady at counter 3 shouted at my 74 year old father and told him to come some other day.",
+  "issue": "Rude or unhelpful staff",
+  "sentiment": "negative",
+  "priorities": [
+   "Low",
+   "Medium",
+   "High"
+  ]
+ },
+ {
+  "id": "GOLD-47",
+  "text": "Tried your helpline five times today. Each time I was on hold for half an hour and then the line dropped.",
+  "issue": "Call centre unreachable",
+  "sentiment": "negative",
+  "priorities": [
+   "Low",
+   "Medium"
+  ]
+ },
+ {
+  "id": "GOLD-48",
+  "text": "I went to open a fixed deposit of 2 lakh. Later at home I found that the papers are for a life insurance plan with yearly premium.",
+  "issue": "Insurance mis-sold with bank product",
+  "sentiment": "negative",
+  "priorities": [
+   "Medium",
+   "High"
+  ]
+ }
+]

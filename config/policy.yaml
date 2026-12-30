@@ -1,0 +1,40 @@
+# ComplaintIQ priority and SLA policy.
+# IMPORTANT: every target below is a SYNTHETIC INTERNAL SERVICE TARGET made up for this demo.
+# None of them is a regulatory deadline. Replace them with your bank's Board-approved policy.
+# Regulatory timelines live only in knowledge_base/rbi/, with their source and verification status.
+policy_source: "Synthetic internal policy CIQ-SOP-01 (demo only, not a regulatory deadline)"
+policy_document: "CIQ-SOP-01"
+version: "1.0"
+
+sla:
+  resolution_hours: {Critical: 24, High: 72, Medium: 168, Low: 360}
+  category_overrides:            # optional tighter or looser targets, in hours
+    Loans: {Medium: 240, Low: 480}
+  at_risk_fraction: 0.75         # share of the SLA window used before a case is "at risk"
+
+priority:
+  # Points added by each signal. Sentiment is deliberately small and can never decide severity alone.
+  weights:
+    unauthorised_indicator: 40
+    amount_over_100000: 25
+    amount_over_25000: 15
+    amount_over_5000: 7
+    money_not_received: 12
+    issue_severity: 1.0          # multiplies the issue base severity (0-30)
+    urgency_high: 12
+    urgency_medium: 5
+    repeat_complaint: 10
+    prior_escalation: 10
+    vulnerable_customer: 8
+    pending_over_7_days: 6
+    pending_over_15_days: 10
+    pending_over_30_days: 15
+    sentiment_negative: 3
+    anger: 2
+  sentiment_cap: 5               # maximum total points from sentiment and emotion
+  thresholds: {Critical: 60, High: 38, Medium: 18}
+
+escalation:
+  recommend_for_priorities: [Critical]
+  escalate_repeat_if_priority: [High, Critical]
+  human_review_priorities: [Critical]

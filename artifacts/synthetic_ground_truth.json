@@ -1,0 +1,60 @@
+{
+  "incidents": [
+    {
+      "start": "2025-03-29",
+      "days": 3,
+      "issue": "UPI transaction declined",
+      "multiplier": 14,
+      "note": "UPI switch outage"
+    },
+    {
+      "start": "2025-07-14",
+      "days": 2,
+      "issue": "Net banking outage",
+      "multiplier": 25,
+      "note": "Net banking downtime"
+    },
+    {
+      "start": "2025-10-18",
+      "days": 4,
+      "issue": "UPI refund delayed",
+      "multiplier": 9,
+      "note": "Festive-season refund backlog"
+    },
+    {
+      "start": "2026-02-09",
+      "days": 3,
+      "issue": "OTP not received",
+      "multiplier": 18,
+      "note": "SMS aggregator failure"
+    },
+    {
+      "start": "2026-05-04",
+      "days": 5,
+      "issue": "Account frozen due to KYC",
+      "multiplier": 12,
+      "note": "Bulk KYC freeze run"
+    },
+    {
+      "start": "2026-08-21",
+      "days": 2,
+      "issue": "ATM cash not dispensed but debited",
+      "multiplier": 18,
+      "note": "ATM switch fault"
+    },
+    {
+      "start": "2026-10-31",
+      "days": 3,
+      "issue": "EMI deducted twice or incorrectly",
+      "multiplier": 12,
+      "note": "Duplicate mandate presentation"
+    }
+  ],
+  "emerging": {
+    "issue": "Phishing or OTP fraud",
+    "start": "2026-11-20",
+    "max_multiplier": 4.0
+  },
+  "end": "2026-12-30T18:00:00",
+  "rows": 50000
+}
