@@ -14,7 +14,7 @@
  },
  "recommendations": {
   "complaints": 48,
-  "sentences": 467,
+  "sentences": 497,
   "sentences_not_in_cited_source": 0
  },
  "note": "Questions were written by the same author as the documents, so real questions will do worse."

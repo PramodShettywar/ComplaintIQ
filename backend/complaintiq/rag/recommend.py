@@ -48,7 +48,7 @@ def recommend(text: str, category: str | None, issue: str | None, missing: list[
     if category == "Unauthorised Transactions" and not any(h["section"] == "Liability decision" for h in sop):
         sop = sop[:1] + [h for h in ix.search("liability decision fraud report", 6, category, on, "INTERNAL_SYNTHETIC") if h["section"] == "Liability decision"][:1]
     # Similar wording is not enough for a rule: a section is cited only for the issues it was approved for (applies_to)
-    reg = ix.search(query, 3, category, on, "RBI", issue) if issue else []
+    reg = ix.search(query, 8, category, on, "RBI", issue) if issue else []
     remedy = ix.search("draft reply trained employee reviews and sends", 1, None, on, "INTERNAL_SYNTHETIC")
     sources, steps, guidance = [], [], []
 

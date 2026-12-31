@@ -10,11 +10,11 @@ RUN npm run build
 FROM python:3.13-slim
 ENV PYTHONUNBUFFERED=1 PYTHONPATH=/app/backend
 WORKDIR /app
-# scikit-learn and torch need the OpenMP runtime
-RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt .
-# CPU-only torch keeps the image several GB smaller
-RUN pip install --no-cache-dir torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu && pip install --no-cache-dir -r requirements.txt
+# CPU-only torch keeps the image several GB smaller. If that host is blocked, build with
+#   --build-arg TORCH_INDEX=https://pypi.org/simple
+ARG TORCH_INDEX=https://download.pytorch.org/whl/cpu
+RUN pip install --no-cache-dir torch==2.16.0 --index-url $TORCH_INDEX && pip install --no-cache-dir -r requirements.txt
 COPY . .
 COPY --from=web /web/dist frontend/dist
 # Run as a normal user, not root

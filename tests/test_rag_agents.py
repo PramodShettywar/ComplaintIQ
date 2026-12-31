@@ -50,6 +50,8 @@ def test_every_recommended_sentence_is_in_its_cited_source(ix):
     assert r["steps"] and r["regulatory_guidance"]
     assert all(x["text"] in src[x["citation"]] for x in r["steps"] + r["regulatory_guidance"])
     assert any("2027-01-01" in u for u in r["uncertainties"])
+    # Showing only the zero-liability rule would mislead: the credential-sharing rule must be there too
+    assert {"When the customer shared credentials", "When the customer has zero liability"} <= {s["section"] for s in r["sources"]}
     assert all(s["verification"] == "official_text" and s["source_url"].startswith("https://www.rbi.org.in/") for s in r["sources"] if s["authority"] == "RBI")
 
 
