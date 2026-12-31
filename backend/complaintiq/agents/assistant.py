@@ -76,7 +76,7 @@ def ask(question: str) -> dict:
                "table": _table(["Date", "Issue", "Complaints", "Expected"], [[x["date"], x["issue"], x["count"], x["expected"]] for x in a[:10]])}
     elif re.search(r"rising|emerging|increas|grow|trend(?:ing)?\b|worse", q) and not re.search(r"dissatisf|sentiment", q):
         e = (store.get_result("emerging") or {}).get("items", [])
-        res = {"intent": "emerging", "answer": (f"{len(e)} issue(s) are well above their usual share. The strongest is {e[0]['issue']}: {e[0]['recent_count']} complaints in 28 days against about {e[0]['expected_count']:.0f} expected. This is a detected pattern, not a confirmed cause."
+        res = {"intent": "emerging", "answer": (f"{len(e)} {'issue is' if len(e) == 1 else 'issues are'} well above the usual share. The strongest is {e[0]['issue']}: {e[0]['recent_count']} complaints in 28 days against about {e[0]['expected_count']:.0f} expected. This is a detected pattern, not a confirmed cause."
                                                if e else "No issue is currently above its usual share by a significant margin."), "table": _table(["Issue", "Last 28 days", "Expected", "Growth"], [[x["issue"], x["recent_count"], x["expected_count"], f"{x['growth']:.0%}"] for x in e])}
     elif re.search(r"overdue|sla|breach|at risk|late", q):
         p, done = d[d.pending], d[~d.pending]

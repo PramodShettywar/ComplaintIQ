@@ -1,0 +1,90 @@
+{
+ "rows": {
+  "train": 32452,
+  "test": 8114
+ },
+ "split": "temporal 80/20",
+ "scores": {
+  "global_median": {
+   "mae_hours": 110.2,
+   "median_ae_hours": 60.6,
+   "r2_log": -0.0004,
+   "sla_breach_auc": 0.7502
+  },
+  "priority_median": {
+   "mae_hours": 99.43,
+   "median_ae_hours": 47.7,
+   "r2_log": 0.2834,
+   "sla_breach_auc": 0.7502
+  },
+  "ridge": {
+   "mae_hours": 95.06,
+   "median_ae_hours": 46.15,
+   "r2_log": 0.3786,
+   "sla_breach_auc": 0.7958
+  },
+  "hist_gradient_boosting": {
+   "mae_hours": 95.19,
+   "median_ae_hours": 46.0,
+   "r2_log": 0.3764,
+   "sla_breach_auc": 0.7968
+  }
+ },
+ "selected": "hist_gradient_boosting",
+ "residual_sigma_log": 0.7413,
+ "shap_importance": [
+  {
+   "feature": "issue",
+   "mean_abs_shap": 0.3944
+  },
+  {
+   "feature": "dow",
+   "mean_abs_shap": 0.0585
+  },
+  {
+   "feature": "category",
+   "mean_abs_shap": 0.0411
+  },
+  {
+   "feature": "urgency",
+   "mean_abs_shap": 0.041
+  },
+  {
+   "feature": "priority_score",
+   "mean_abs_shap": 0.0373
+  },
+  {
+   "feature": "amount_log",
+   "mean_abs_shap": 0.009
+  },
+  {
+   "feature": "channel",
+   "mean_abs_shap": 0.0083
+  },
+  {
+   "feature": "dissatisfaction",
+   "mean_abs_shap": 0.0065
+  },
+  {
+   "feature": "backlog",
+   "mean_abs_shap": 0.0044
+  },
+  {
+   "feature": "sentiment",
+   "mean_abs_shap": 0.0016
+  },
+  {
+   "feature": "priority",
+   "mean_abs_shap": 0.0014
+  },
+  {
+   "feature": "month_start",
+   "mean_abs_shap": 0.0001
+  },
+  {
+   "feature": "is_repeat",
+   "mean_abs_shap": 0.0001
+  }
+ ],
+ "actual_breach_rate_test": 0.3594
+}

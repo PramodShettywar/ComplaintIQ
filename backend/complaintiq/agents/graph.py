@@ -196,7 +196,7 @@ def report(s: State):
     amt = s["facts"]["amount"]
     rep = {"title": f"Complaint investigation report{' ' + s['complaint_id'] if s.get('complaint_id') else ''}", "generated_for": "Internal use. Draft for human review.",
            "sections": [
-               {"heading": "Summary", "text": f"The customer reports: {c['issue'].lower()} ({c['category']}). " + (f"Amount mentioned: Rs {amt:,.0f}. " if amt else "No amount was stated. ") + f"Tone is {s['sentiment']['sentiment']} with {s['sentiment']['urgency'].lower()} urgency."},
+               {"heading": "Summary", "text": f"The customer reports: {c['issue']} ({c['category']}). " + (f"Amount mentioned: Rs {amt:,.0f}. " if amt else "No amount was stated. ") + f"Tone is {s['sentiment']['sentiment']} with {s['sentiment']['urgency'].lower()} urgency."},
                {"heading": "Priority", "text": f"{p['priority']} ({p['score']} points). Main drivers: " + "; ".join(f["factor"] for f in p["factors"][:3]) + f". Internal target: {p['sla_hours']:g} hours. Owner: {p['queue']}."},
                {"heading": "Pattern evidence", "text": f"{rc['similar_count']} close matches among past complaints. " + (f"Nearest cluster: {rc['cluster']['label']} ({rc['cluster']['size']} complaints). " if rc["cluster"] else "") + ("This issue is currently above its normal volume. " if rc["emerging_trend"] else "") + "Root cause is not confirmed."},
                {"heading": "Hypotheses to check", "items": rc["hypotheses"]},

@@ -4,29 +4,29 @@
  "note": "Labels come from the generator's tone, on tone phrases unseen by the supervised model.",
  "models": {
   "vader_raw": {
-   "accuracy": 0.5475,
-   "macro_precision": 0.3968,
-   "macro_recall": 0.5453,
-   "macro_f1": 0.3847,
-   "weighted_f1": 0.553,
+   "accuracy": 0.534,
+   "macro_precision": 0.3895,
+   "macro_recall": 0.5298,
+   "macro_f1": 0.3731,
+   "weighted_f1": 0.5453,
    "per_class": {
     "negative": {
-     "precision": 0.8536,
-     "recall": 0.7018,
-     "f1-score": 0.7703,
-     "support": 3970.0
+     "precision": 0.8573,
+     "recall": 0.6915,
+     "f1-score": 0.7655,
+     "support": 3961.0
     },
     "neutral": {
-     "precision": 0.1466,
-     "recall": 0.0465,
-     "f1-score": 0.0706,
-     "support": 1549.0
+     "precision": 0.1398,
+     "recall": 0.045,
+     "f1-score": 0.0681,
+     "support": 1577.0
     },
     "positive": {
-     "precision": 0.1902,
-     "recall": 0.8877,
-     "f1-score": 0.3133,
-     "support": 481.0
+     "precision": 0.1715,
+     "recall": 0.8528,
+     "f1-score": 0.2856,
+     "support": 462.0
     }
    },
    "confusion": {
@@ -37,19 +37,19 @@
     ],
     "matrix": [
      [
-      2786,
-      417,
-      767
-     ],
-     [
+      2739,
       426,
-      72,
-      1051
+      796
      ],
      [
-      52,
-      2,
-      427
+      399,
+      71,
+      1107
+     ],
+     [
+      57,
+      11,
+      394
      ]
     ]
    },
@@ -62,29 +62,29 @@
    }
   },
   "hybrid_lexicon": {
-   "accuracy": 0.752,
-   "macro_precision": 0.6308,
-   "macro_recall": 0.6594,
-   "macro_f1": 0.6323,
-   "weighted_f1": 0.7421,
+   "accuracy": 0.7512,
+   "macro_precision": 0.6219,
+   "macro_recall": 0.655,
+   "macro_f1": 0.6248,
+   "weighted_f1": 0.7427,
    "per_class": {
     "negative": {
-     "precision": 0.841,
-     "recall": 0.897,
-     "f1-score": 0.8681,
-     "support": 3970.0
+     "precision": 0.848,
+     "recall": 0.8985,
+     "f1-score": 0.8725,
+     "support": 3961.0
     },
     "neutral": {
-     "precision": 0.5891,
-     "recall": 0.4035,
-     "f1-score": 0.4789,
-     "support": 1549.0
+     "precision": 0.5876,
+     "recall": 0.4084,
+     "f1-score": 0.4819,
+     "support": 1577.0
     },
     "positive": {
-     "precision": 0.4624,
-     "recall": 0.6778,
-     "f1-score": 0.5497,
-     "support": 481.0
+     "precision": 0.43,
+     "recall": 0.658,
+     "f1-score": 0.5201,
+     "support": 462.0
     }
    },
    "confusion": {
@@ -95,19 +95,19 @@
     ],
     "matrix": [
      [
-      3561,
-      360,
-      49
+      3559,
+      370,
+      32
      ],
      [
-      594,
-      625,
-      330
+      562,
+      644,
+      371
      ],
      [
-      79,
       76,
-      326
+      82,
+      304
      ]
     ]
    },
@@ -120,29 +120,29 @@
    }
   },
   "tfidf_lr_supervised": {
-   "accuracy": 0.6658,
-   "macro_precision": 0.4272,
-   "macro_recall": 0.3421,
-   "macro_f1": 0.2869,
-   "weighted_f1": 0.5442,
+   "accuracy": 0.663,
+   "macro_precision": 0.4235,
+   "macro_recall": 0.3395,
+   "macro_f1": 0.2805,
+   "weighted_f1": 0.5376,
    "per_class": {
     "negative": {
-     "precision": 0.667,
-     "recall": 0.9935,
-     "f1-score": 0.7981,
-     "support": 3970.0
+     "precision": 0.6639,
+     "recall": 0.995,
+     "f1-score": 0.7964,
+     "support": 3961.0
     },
     "neutral": {
-     "precision": 0.6145,
-     "recall": 0.0329,
-     "f1-score": 0.0625,
-     "support": 1549.0
+     "precision": 0.6066,
+     "recall": 0.0235,
+     "f1-score": 0.0452,
+     "support": 1577.0
     },
     "positive": {
      "precision": 0.0,
      "recall": 0.0,
      "f1-score": 0.0,
-     "support": 481.0
+     "support": 462.0
     }
    },
    "confusion": {
@@ -153,18 +153,18 @@
     ],
     "matrix": [
      [
-      3944,
-      26,
+      3941,
+      20,
       0
      ],
      [
-      1494,
-      51,
-      4
+      1537,
+      37,
+      3
      ],
      [
-      475,
-      6,
+      458,
+      4,
       0
      ]
     ]
@@ -180,19 +180,19 @@
  },
  "emotion_detection": {
   "anger": {
-   "precision": 0.9895,
-   "recall": 0.9935,
-   "f1": 0.9915
+   "precision": 0.9935,
+   "recall": 0.9878,
+   "f1": 0.9906
   },
   "frustration": {
-   "precision": 0.8447,
-   "recall": 0.9915,
-   "f1": 0.9123
+   "precision": 0.8513,
+   "recall": 0.9895,
+   "f1": 0.9152
   },
   "repeat_language": {
-   "precision": 0.8675,
-   "recall": 0.9886,
-   "f1": 0.9241
+   "precision": 0.922,
+   "recall": 0.9799,
+   "f1": 0.9501
   }
  }
 }

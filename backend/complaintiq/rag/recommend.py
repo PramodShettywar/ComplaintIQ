@@ -49,6 +49,9 @@ def recommend(text: str, category: str | None, issue: str | None, missing: list[
         sop = sop[:1] + [h for h in ix.search("liability decision fraud report", 6, category, on, "INTERNAL_SYNTHETIC") if h["section"] == "Liability decision"][:1]
     # Similar wording is not enough for a rule: a section is cited only for the issues it was approved for (applies_to)
     reg = ix.search(query, 8, category, on, "RBI", issue) if issue else []
+    # Show each document's sections in their written order: the main rule first, then its exceptions
+    order = {c.chunk_id: n for n, c in enumerate(ix.chunks)}
+    reg.sort(key=lambda h: order[h["chunk_id"]])
     remedy = ix.search("draft reply trained employee reviews and sends", 1, None, on, "INTERNAL_SYNTHETIC")
     sources, steps, guidance = [], [], []
 

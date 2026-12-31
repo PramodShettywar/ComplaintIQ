@@ -1,0 +1,9 @@
+{
+ "clusters": 114,
+ "rows": 50000,
+ "adjusted_rand_index": 0.4797,
+ "normalised_mutual_info": 0.7729,
+ "purity": 0.7767,
+ "mean_silhouette": 0.0979,
+ "note": "ARI, NMI and purity compare clusters with the generator's issue labels, which the clustering never sees."
+}

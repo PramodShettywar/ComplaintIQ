@@ -1,0 +1,344 @@
+{
+ "topics": [
+  {
+   "topic": 2,
+   "words": [
+    "card",
+    "credit",
+    "debit",
+    "plastic",
+    "courier",
+    "delivered",
+    "returned",
+    "address"
+   ],
+   "share": 0.1617,
+   "recent_share": 0.138,
+   "top_category": "Credit Cards"
+  },
+  {
+   "topic": 20,
+   "words": [
+    "loan",
+    "home",
+    "rbi",
+    "rate",
+    "instalment",
+    "took",
+    "closed",
+    "threatening"
+   ],
+   "share": 0.0856,
+   "recent_share": 0.092,
+   "top_category": "Loans"
+  },
+  {
+   "topic": 11,
+   "words": [
+    "banking",
+    "net",
+    "otp",
+    "internet",
+    "password",
+    "changed",
+    "out",
+    "locked"
+   ],
+   "share": 0.0721,
+   "recent_share": 0.0744,
+   "top_category": "Net & Mobile Banking"
+  },
+  {
+   "topic": 7,
+   "words": [
+    "kyc",
+    "update",
+    "updated",
+    "done",
+    "online",
+    "message",
+    "keeps",
+    "documents"
+   ],
+   "share": 0.0623,
+   "recent_share": 0.0543,
+   "top_category": "Account Opening & KYC"
+  },
+  {
+   "topic": 9,
+   "words": [
+    "balance",
+    "minimum",
+    "zero",
+    "reduced",
+    "shopkeeper",
+    "scanned",
+    "available",
+    "paid"
+   ],
+   "share": 0.057,
+   "recent_share": 0.0619,
+   "top_category": "UPI Payments"
+  },
+  {
+   "topic": 16,
+   "words": [
+    "atm",
+    "machine",
+    "cash",
+    "out",
+    "less",
+    "notes",
+    "short",
+    "only"
+   ],
+   "share": 0.0558,
+   "recent_share": 0.0518,
+   "top_category": "ATM Services"
+  },
+  {
+   "topic": 5,
+   "words": [
+    "amount",
+    "deducted",
+    "imps",
+    "failed",
+    "taken",
+    "sees",
+    "reverse",
+    "twice"
+   ],
+   "share": 0.0508,
+   "recent_share": 0.0552,
+   "top_category": "Fund Transfers"
+  },
+  {
+   "topic": 3,
+   "words": [
+    "refund",
+    "upi",
+    "cancelled",
+    "order",
+    "side",
+    "now",
+    "entry",
+    "paid"
+   ],
+   "share": 0.0482,
+   "recent_share": 0.0493,
+   "top_category": "UPI Payments"
+  },
+  {
+   "topic": 19,
+   "words": [
+    "got",
+    "plastic",
+    "yesterday",
+    "switched",
+    "app",
+    "sent",
+    "receiver",
+    "debited"
+   ],
+   "share": 0.0478,
+   "recent_share": 0.0527,
+   "top_category": "Unauthorised Transactions"
+  },
+  {
+   "topic": 6,
+   "words": [
+    "happened",
+    "gpay",
+    "passed",
+    "unsuccessful",
+    "auto",
+    "reversal",
+    "slept",
+    "payment"
+   ],
+   "share": 0.0474,
+   "recent_share": 0.0518,
+   "top_category": "UPI Payments"
+  },
+  {
+   "topic": 8,
+   "words": [
+    "action",
+    "sharing",
+    "awaiting",
+    "many",
+    "any",
+    "install",
+    "points",
+    "screen"
+   ],
+   "share": 0.0445,
+   "recent_share": 0.0585,
+   "top_category": "Credit Cards"
+  },
+  {
+   "topic": 15,
+   "words": [
+    "new",
+    "able",
+    "phone",
+    "changing",
+    "register",
+    "device",
+    "adding",
+    "show"
+   ],
+   "share": 0.0416,
+   "recent_share": 0.0393,
+   "top_category": "UPI Payments"
+  },
+  {
+   "topic": 13,
+   "words": [
+    "bhim",
+    "recipient",
+    "went",
+    "end",
+    "stuck",
+    "transfer",
+    "mobile",
+    "another"
+   ],
+   "share": 0.0397,
+   "recent_share": 0.0426,
+   "top_category": "UPI Payments"
+  },
+  {
+   "topic": 10,
+   "words": [
+    "transaction",
+    "pending",
+    "cut",
+    "status",
+    "other",
+    "credited",
+    "person",
+    "upi"
+   ],
+   "share": 0.034,
+   "recent_share": 0.0268,
+   "top_category": "UPI Payments"
+  },
+  {
+   "topic": 4,
+   "words": [
+    "error",
+    "app",
+    "pin",
+    "every",
+    "time",
+    "one",
+    "upi",
+    "forgot"
+   ],
+   "share": 0.0318,
+   "recent_share": 0.0251,
+   "top_category": "UPI Payments"
+  },
+  {
+   "topic": 18,
+   "words": [
+    "getting",
+    "verification",
+    "failing",
+    "sms",
+    "completed",
+    "registration",
+    "upi",
+    "payments"
+   ],
+   "share": 0.0315,
+   "recent_share": 0.0376,
+   "top_category": "Account Opening & KYC"
+  },
+  {
+   "topic": 1,
+   "words": [
+    "money",
+    "payment",
+    "about",
+    "person",
+    "debited",
+    "savings",
+    "made",
+    "some"
+   ],
+   "share": 0.0263,
+   "recent_share": 0.0251,
+   "top_category": "Fund Transfers"
+  },
+  {
+   "topic": 17,
+   "words": [
+    "back",
+    "long",
+    "take",
+    "return",
+    "came",
+    "failed",
+    "upi",
+    "payment"
+   ],
+   "share": 0.0243,
+   "recent_share": 0.0251,
+   "top_category": "UPI Payments"
+  },
+  {
+   "topic": 12,
+   "words": [
+    "earlier",
+    "complete",
+    "reply",
+    "quick",
+    "appreciate",
+    "closed",
+    "ticket",
+    "immediate"
+   ],
+   "share": 0.0199,
+   "recent_share": 0.0151,
+   "top_category": "UPI Payments"
+  },
+  {
+   "topic": 14,
+   "words": [
+    "come",
+    "reversal",
+    "said",
+    "automatically",
+    "upi",
+    "unknown",
+    "erroneous",
+    "disappointed"
+   ],
+   "share": 0.0177,
+   "recent_share": 0.0234,
+   "top_category": "UPI Payments"
+  }
+ ],
+ "coherence_npmi": 0.1563,
+ "candidates": [
+  {
+   "k": 12,
+   "npmi": 0.1296
+  },
+  {
+   "k": 16,
+   "npmi": 0.1422
+  },
+  {
+   "k": 20,
+   "npmi": 0.1563
+  },
+  {
+   "k": 24,
+   "npmi": 0.1435
+  }
+ ],
+ "documents": 12000
+}

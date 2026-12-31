@@ -8,7 +8,7 @@ from ..nlp.preprocess import normalise
 from .rootcause import _STOP
 
 # Greetings, emotion and filler words describe tone, not the banking topic. Tone is measured by nlp/sentiment.py
-_TONE = set("""sir madam dear team manager respected hello please kindly needful request requesting regards thank thanks help advise next step lawyer police tired frustrated furious disgusted pathetic nonsense worst ever
+_TONE = set("""daylight robbery screenshot screenshots attached helping fed itself response mistake says shows never ombudsman resolved times gone someone sir madam dear team manager respected hello please kindly needful request requesting regards thank thanks help advise next step lawyer police tired frustrated furious disgusted pathetic nonsense worst ever
 absolutely ridiculous shameful unacceptable annoying cheating worried scared tense hard earned poor really very nothing moves people running pillar post enough following had what how why does did through tomorrow today
 emergency urgent immediately hospital fees treatment sending send complaint complained complain reminder again same issue problem still yet waiting since days day week month reference number branch""".split())
 
