@@ -4,6 +4,7 @@
   python -m complaintiq.nlp.train cfpb [--no-transformer]
   python -m complaintiq.nlp.train sentiment
 """
+import hashlib
 import json
 import sys
 import time
@@ -88,8 +89,17 @@ def _gold():
 
 def _run(models, tr, va, te, label, cat_fn=None):
     """Fit and score each model. cat_fn maps issue probabilities to category predictions."""
-    res, fitted, gold = {}, {}, _gold() if cat_fn else []
+    res, gold = {}, _gold() if cat_fn else []
+    # Finished models are cached, keyed on data and settings, so an interrupted run resumes
+    key = hashlib.sha256("|".join([label, *tr["complaint_text"], *va["complaint_text"], *te["complaint_text"], json.dumps(gold)]).encode()).hexdigest()[:12]
+    cache = get_settings().models_dir / "cache"
+    cache.mkdir(parents=True, exist_ok=True)
     for name, (factory, cap) in models.items():
+        done = cache / f"{key}_{name}_{cap}.json"
+        if done.exists():
+            res[name] = json.loads(done.read_text())
+            print(f"{name:18s} from cache", flush=True)
+            continue
         t0 = time.time()
         sub = tr if not cap or len(tr) <= cap else tr.sample(cap, random_state=0)
         m = factory().fit(sub["complaint_text"].tolist(), sub[label].tolist())
@@ -124,9 +134,10 @@ def _run(models, tr, va, te, label, cat_fn=None):
             r["gold"] = {"n": len(gold), "issue_accuracy": round(float(np.mean([a == g["issue"] for a, g in zip(pi, gold)])), 4),
                          "category_accuracy": round(float(np.mean([a == issue_category(g["issue"]) for a, g in zip(pc, gold)])), 4),
                          "category_macro_f1": round(f1_score([issue_category(g["issue"]) for g in gold], pc, average="macro", zero_division=0), 4)}
-        res[name], fitted[name] = r, m
+        res[name] = r
+        done.write_text(json.dumps(r))
         print(f"{name:18s} fit {fit_s:6.1f}s", {k: v["macro_f1"] for k, v in r["test"].items()}, "gold", r.get("gold"), flush=True)
-    return res, fitted
+    return res
 
 
 def _zoo(transformer: bool, epochs: int, cap: int, max_len: int, emb_cap: int):
@@ -162,7 +173,7 @@ def train_synthetic(transformer: bool = True) -> dict:
     s = get_settings()
     df = pd.read_parquet(s.data_dir / "processed" / "synthetic_in.parquet")
     tr, va, te = split_synthetic(df)
-    res, fitted = _run(_zoo(transformer, 3, 12000, 80, 12000), tr, va, te, "issue", to_category_proba)
+    res = _run(_zoo(transformer, 3, 12000, 80, 12000), tr, va, te, "issue", to_category_proba)
     # Select on validation only; the test split and gold set are never used for selection
     cand = [k for k in res if k in {"tfidf_lr", "tfidf_svm", "minilm_finetuned"}]
     best = max(cand, key=lambda k: res[k]["validation"]["issue"]["macro_f1"])
@@ -191,7 +202,7 @@ def train_cfpb(transformer: bool = True) -> dict | None:
     df = df.sort_values("submitted_at").reset_index(drop=True)  # temporal split: train on the past, test on the future
     a, b = int(len(df) * .7), int(len(df) * .8)
     tr, va, te = df[:a], df[a:b], df[b:]
-    res, _ = _run(_zoo(transformer, 2, 8000, 128, 8000), tr, va.sample(3000, random_state=0), te.sample(6000, random_state=0), "category")
+    res = _run(_zoo(transformer, 2, 8000, 128, 8000), tr, va.sample(3000, random_state=0), te.sample(6000, random_state=0), "category")
     out = {"dataset": "cfpb_us", "data_type": "REAL PUBLIC", "split": "temporal 70/10/20 by date received; 6,000 test rows sampled",
            "rows": {"train": len(tr), "validation": 3000, "test": 6000}, "models": res, "llm": LLM_NOTE}
     (s.artifacts_dir / "classification_cfpb.json").write_text(json.dumps(out, indent=1))

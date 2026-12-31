@@ -32,8 +32,15 @@ def test_expected_document_is_found(ix):
 
 def test_rules_not_yet_in_force_are_not_retrieved(ix):
     ids = lambda d: {h["document_id"] for h in ix.search("customer liability fraudulent electronic banking burden of proof", 12, "Unauthorised Transactions", d, "RBI")}  # noqa: E731
-    assert "RBI-EBT-2026" not in ids(ON) and "RBI-LIABILITY-2017" in ids(ON)
-    assert "RBI-EBT-2026" in ids(date(2027, 1, 5)) and "RBI-LIABILITY-2017" not in ids(date(2027, 1, 5))
+    assert "RBI-EBT-2026" not in ids(ON) and "RBI-LIABILITY-2025" in ids(ON)
+    assert "RBI-EBT-2026" in ids(date(2027, 1, 5)) and "RBI-LIABILITY-2025" not in ids(date(2027, 1, 5))
+
+
+def test_repealed_circular_is_not_cited_after_its_replacement(ix):
+    q = "ATM debited but cash not dispensed compensation"
+    ids = lambda d: {h["document_id"] for h in ix.search(q, 12, "ATM Services", d, "RBI")}  # noqa: E731
+    assert "RBI-TAT-2019" in ids(date(2026, 12, 23)) and "RBI-DPCP-2026" not in ids(date(2026, 12, 23))
+    assert "RBI-TAT-2019" not in ids(date(2026, 12, 24)) and "RBI-DPCP-2026" in ids(date(2026, 12, 24))
 
 
 def test_every_recommended_sentence_is_in_its_cited_source(ix):
@@ -42,7 +49,8 @@ def test_every_recommended_sentence_is_in_its_cited_source(ix):
     src = {s["n"]: re.sub(r"\s+", " ", s["text"]) for s in r["sources"]}
     assert r["steps"] and r["regulatory_guidance"]
     assert all(x["text"] in src[x["citation"]] for x in r["steps"] + r["regulatory_guidance"])
-    assert any("search extracts" in u for u in r["uncertainties"]) and any("2027-01-01" in u for u in r["uncertainties"])
+    assert any("2027-01-01" in u for u in r["uncertainties"])
+    assert all(s["verification"] == "official_text" and s["source_url"].startswith("https://www.rbi.org.in/") for s in r["sources"] if s["authority"] == "RBI")
 
 
 def test_unanswerable_question_is_refused(ix):
@@ -151,4 +159,4 @@ def test_rules_are_cited_only_for_approved_issues(ix):
     r = recommend("My debit card is blocked", "Debit Cards", "Debit card blocked or not working", on=ON)
     assert not r["regulatory_guidance"] and any("No regulatory passage" in u for u in r["uncertainties"])
     r = recommend("ATM gave no cash but debited 5000", "ATM Services", "ATM cash not dispensed but debited", on=ON)
-    assert {s["document_id"] for s in r["sources"] if s["authority"] == "RBI"} == {"RBI-TAT-2019", "RBI-DPCP-2026"}
+    assert {s["document_id"] for s in r["sources"] if s["authority"] == "RBI"} == {"RBI-DPCP-2026"}
