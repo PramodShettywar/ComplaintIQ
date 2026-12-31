@@ -25,7 +25,9 @@ Every number here comes from a file in `artifacts/`, written by the training cod
 - The split is by phrasing. Each issue has only 9 core phrasings, so the test asks whether a model understands new wording. A random split would score far higher and would be misleading.
 - The winner was chosen on validation data only. The test set and hand-written set were not used to choose.
 - The baselines trained on 31,139 rows; the two trained MiniLM models used a 12,000-row sample.
-- After selection, the model was trained again on 16,000 rows covering all phrasings. <!-- PROD -->
+- After selection, the model was trained again on 16,000 rows covering all phrasings. **That shipped version scores 95.8% on both category and issue** on the hand-written set.
+- The simple baselines were also checked with grouped cross-validation. Category macro F1 averaged 0.497 for logistic regression and 0.475 for the SVM, so the single split above slightly flatters them.
+- A separate wording check flags fraud the classifier misses, such as a customer who handed over an OTP.
 
 **Weakest categories** (F1): Charges & Fees 0.65, Net & Mobile Banking 0.66, Insurance & Disputes 0.67. **Strongest:** Account Opening & KYC 0.91, ATM Services 0.91.
 

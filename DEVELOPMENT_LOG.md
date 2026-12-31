@@ -37,5 +37,10 @@ Newest entries last. Each phase lists what was done, what broke and what is next
 
 ## Phase 13: Testing (31 Dec 2026)
 - One browser test failed on 60,000 rows because it read the table before the rows arrived. The test now waits for them.
+- An OTP scam was labelled a KYC problem and skipped review. A wording check now catches this whatever the classifier says.
 - Ran the Docker Compose stack with PostgreSQL: start, analysis, masking, restart with data kept, and sign-in roles.
 - Ran the image with networking off. It started with the fallback embeddings and synthetic data only.
+
+## Phase 14: Documentation and delivery (31 Dec 2026)
+- Wrote the README, model card and testing report from measured results. A fresh clone works by following the README.
+- Next steps: test on real, consented complaints; train sentiment on real labels; review priority rules for loans and insurance; try an LLM with `scripts/eval_llm.py`.

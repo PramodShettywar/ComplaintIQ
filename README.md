@@ -87,7 +87,7 @@ Measured on the full 50,000-row synthetic dataset, unless stated. Synthetic resu
 |---|---|
 | Category, wording never seen in training | 80.7% accuracy, macro F1 0.788 (best simple baseline: 0.577) |
 | Issue (44 types), wording never seen in training | 62.7% accuracy, macro F1 0.585 |
-| 48 hand-written complaints | 97.9% category, 95.8% issue |
+| 48 hand-written complaints, shipped model | 95.8% category, 95.8% issue, 87.5% priority |
 | Real US complaints (CFPB), newest 20% | 84.5% accuracy, macro F1 0.734 with TF-IDF |
 | Sentiment on hand-written complaints | **54.2%**, the weakest part |
 | Injected incidents found | 7 of 7, with 88% of flagged days correct |
