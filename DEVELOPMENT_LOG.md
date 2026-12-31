@@ -18,3 +18,24 @@ Newest entries last. Each phase lists what was done, what broke and what is next
 
 ## Phase 10: Dashboard
 - Wrote nine React pages. Type check and production build pass.
+- Fixes found by looking at the running app: transaction references were partly masked, topics were dominated by tone words, and explanations highlighted filler words.
+
+## Phase 11: Policy check against official pages (31 Dec 2026)
+- `rbi.org.in` became reachable, so every RBI note was rewritten from the official text. This replaces the search extracts mentioned under Phase 5-9.
+- Mistakes the check found and fixed:
+  - The 2019 failed-transaction circular was repealed on 24 December 2026. The app now picks the rule by date.
+  - The internal ombudsman link pointed to the payments-bank version.
+  - A NEFT penalty rate that is not on RBI's page was removed.
+  - Customer liability limits for fraud were missing and were added.
+- The Ombudsman Scheme PDF could not be read, so that note relies on RBI's FAQ page and says so.
+
+## Phase 12: Training and full data run (31 Dec 2026)
+- The machine restarted overnight and killed training. Results are now cached per model, so a restart loses one model at most. The rerun gave the same scores.
+- Loaded 50,000 synthetic and 10,000 CFPB complaints with none rejected. The whole build took 747 s with training running alongside.
+- Fine-tuned MiniLM won on validation data and was refitted for the app.
+- Fixes on full data: RBI rules now show the main rule before its exceptions, and topics lost more tone words.
+
+## Phase 13: Testing (31 Dec 2026)
+- One browser test failed on 60,000 rows because it read the table before the rows arrived. The test now waits for them.
+- Ran the Docker Compose stack with PostgreSQL: start, analysis, masking, restart with data kept, and sign-in roles.
+- Ran the image with networking off. It started with the fallback embeddings and synthetic data only.

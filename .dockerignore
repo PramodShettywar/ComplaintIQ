@@ -7,4 +7,8 @@ data/raw
 data/processed/*.parquet
 data/*.db*
 logs
-models/minilm*
+models/*
+!models/issue_minilm
+!models/production.json
+test-results
+.pytest_cache

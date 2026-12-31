@@ -81,7 +81,21 @@ Then open http://localhost:8000. If `download.pytorch.org` is blocked on your ne
 
 ## Results
 
-<!-- RESULTS -->
+Measured on the full 50,000-row synthetic dataset, unless stated. Synthetic results show that the method works. They do not predict accuracy at a real bank.
+
+| What | Result |
+|---|---|
+| Category, wording never seen in training | 80.7% accuracy, macro F1 0.788 (best simple baseline: 0.577) |
+| Issue (44 types), wording never seen in training | 62.7% accuracy, macro F1 0.585 |
+| 48 hand-written complaints | 97.9% category, 95.8% issue |
+| Real US complaints (CFPB), newest 20% | 84.5% accuracy, macro F1 0.734 with TF-IDF |
+| Sentiment on hand-written complaints | **54.2%**, the weakest part |
+| Injected incidents found | 7 of 7, with 88% of flagged days correct |
+| Repeat complaints | Precision 0.85, recall 0.73 |
+| 30-day volume forecast | 13.0% average daily error |
+| Policy questions | Right source in the top 3 for all 30; 5 of 6 off-topic questions refused |
+
+No LLM was run, so there is no LLM accuracy figure. See [MODEL_CARD.md](MODEL_CARD.md) for every comparison and [TESTING_REPORT.md](TESTING_REPORT.md) for the tests.
 
 ## Settings
 

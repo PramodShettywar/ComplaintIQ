@@ -11,6 +11,8 @@ data/raw/*
 data/processed/*
 !data/processed/sample_1000.csv
 models/*
+!models/issue_minilm/
+!models/production.json
 *.db
 *.db-*
 test-results/
