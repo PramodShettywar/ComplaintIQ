@@ -162,3 +162,11 @@ def test_rules_are_cited_only_for_approved_issues(ix):
     assert not r["regulatory_guidance"] and any("No regulatory passage" in u for u in r["uncertainties"])
     r = recommend("ATM gave no cash but debited 5000", "ATM Services", "ATM cash not dispensed but debited", on=ON)
     assert {s["document_id"] for s in r["sources"] if s["authority"] == "RBI"} == {"RBI-DPCP-2026"}
+
+
+def test_otp_scam_reaches_a_person_even_if_misclassified():
+    """The classifier once read this fraud as a KYC problem; the wording check must still catch it."""
+    from complaintiq.agents.graph import run
+    r = run("A man called saying he is from the bank's KYC cell and my account will be closed. I read out the OTP and lost 1,20,000.", persist=False)
+    assert r["priority"]["priority"] == "Critical"
+    assert r["human_review"]["required"]

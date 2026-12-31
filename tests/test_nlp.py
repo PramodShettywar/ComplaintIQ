@@ -112,3 +112,12 @@ def test_prediction_is_consistent_and_uncertain_text_goes_to_review(built):
     for p in c.predict([g["text"] for g in GOLD[:10]]):
         assert ISSUES[p["issue"]][0] == p["category"] and 0 <= p["category_confidence"] <= 1
     assert c.predict(["hello there general matter"])[0]["needs_review"]
+
+
+def test_handing_over_a_secret_is_a_fraud_signal():
+    from complaintiq.nlp.preprocess import extract
+    risky = ["He sounded official so I gave him the code, I mean the OTP, and the balance became zero.", "My father told the caller his ATM PIN and lost his pension.",
+             "I read out the OTP and lost 1,20,000.", "I never shared my password with anyone but money is gone."]
+    normal = ["I entered the OTP but the payment page timed out.", "OTP is not coming on my mobile.", "I want to change my UPI PIN.", "The branch gave me a new form for KYC."]
+    assert all(extract(t)["unauthorised_indicator"] for t in risky)
+    assert not any(extract(t)["unauthorised_indicator"] for t in normal)

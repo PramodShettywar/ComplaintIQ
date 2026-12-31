@@ -1,0 +1,682 @@
+{
+ "complaints": 48,
+ "issue": 0.9583,
+ "sentiment": 0.5417,
+ "priority": 0.875,
+ "sent_to_review": 8,
+ "wrong_issue_not_reviewed": [
+  "GOLD-05"
+ ],
+ "median_seconds": 0.325,
+ "rows": [
+  {
+   "id": "GOLD-01",
+   "expected_issue": "UPI debited but beneficiary not credited",
+   "issue": "UPI debited but beneficiary not credited",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "Medium",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-02",
+   "expected_issue": "UPI debited but beneficiary not credited",
+   "issue": "UPI debited but beneficiary not credited",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "High",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-03",
+   "expected_issue": "UPI refund delayed",
+   "issue": "UPI refund delayed",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "Medium",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-04",
+   "expected_issue": "UPI refund delayed",
+   "issue": "UPI refund delayed",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "Medium",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-05",
+   "expected_issue": "UPI transaction declined",
+   "issue": "OTP not received",
+   "issue_ok": false,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-06",
+   "expected_issue": "UPI PIN or registration failure",
+   "issue": "UPI PIN or registration failure",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-07",
+   "expected_issue": "NEFT or RTGS credit delayed",
+   "issue": "NEFT or RTGS credit delayed",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "High",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-08",
+   "expected_issue": "NEFT or RTGS credit delayed",
+   "issue": "NEFT or RTGS credit delayed",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "Medium",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-09",
+   "expected_issue": "IMPS failed but amount debited",
+   "issue": "IMPS failed but amount debited",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "Medium",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-10",
+   "expected_issue": "Transfer sent to wrong account",
+   "issue": "Transfer sent to wrong account",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "High",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-11",
+   "expected_issue": "Beneficiary addition failure",
+   "issue": "Beneficiary addition failure",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-12",
+   "expected_issue": "Unauthorised UPI or online debit",
+   "issue": "Unauthorised UPI or online debit",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Critical"
+   ],
+   "priority": "Critical",
+   "priority_ok": true,
+   "human_review": true
+  },
+  {
+   "id": "GOLD-13",
+   "expected_issue": "Unauthorised UPI or online debit",
+   "issue": "Unauthorised UPI or online debit",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Critical",
+    "High"
+   ],
+   "priority": "Critical",
+   "priority_ok": true,
+   "human_review": true
+  },
+  {
+   "id": "GOLD-14",
+   "expected_issue": "Unauthorised card transaction",
+   "issue": "Unauthorised card transaction",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Critical"
+   ],
+   "priority": "Critical",
+   "priority_ok": true,
+   "human_review": true
+  },
+  {
+   "id": "GOLD-15",
+   "expected_issue": "Unauthorised card transaction",
+   "issue": "Unauthorised card transaction",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Critical",
+    "High"
+   ],
+   "priority": "Critical",
+   "priority_ok": true,
+   "human_review": true
+  },
+  {
+   "id": "GOLD-16",
+   "expected_issue": "Phishing or OTP fraud",
+   "issue": "Account frozen due to KYC",
+   "issue_ok": false,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Critical"
+   ],
+   "priority": "Critical",
+   "priority_ok": true,
+   "human_review": true
+  },
+  {
+   "id": "GOLD-17",
+   "expected_issue": "Phishing or OTP fraud",
+   "issue": "Phishing or OTP fraud",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Critical"
+   ],
+   "priority": "Critical",
+   "priority_ok": true,
+   "human_review": true
+  },
+  {
+   "id": "GOLD-18",
+   "expected_issue": "Account takeover or SIM swap",
+   "issue": "Account takeover or SIM swap",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Critical"
+   ],
+   "priority": "Critical",
+   "priority_ok": true,
+   "human_review": true
+  },
+  {
+   "id": "GOLD-19",
+   "expected_issue": "Incorrect credit card billing",
+   "issue": "Incorrect credit card billing",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Low",
+    "Medium",
+    "High"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-20",
+   "expected_issue": "Incorrect credit card billing",
+   "issue": "Incorrect credit card billing",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "Medium",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-21",
+   "expected_issue": "Credit card closure delayed",
+   "issue": "Credit card closure delayed",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "Low",
+   "priority_ok": false,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-22",
+   "expected_issue": "Credit card rewards or cashback missing",
+   "issue": "Credit card rewards or cashback missing",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-23",
+   "expected_issue": "Credit card delivery or activation issue",
+   "issue": "Credit card delivery or activation issue",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-24",
+   "expected_issue": "Debit card declined at merchant",
+   "issue": "Debit card declined at merchant",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": true
+  },
+  {
+   "id": "GOLD-25",
+   "expected_issue": "Debit card blocked or not working",
+   "issue": "Debit card blocked or not working",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-26",
+   "expected_issue": "Debit card replacement delayed",
+   "issue": "Debit card replacement delayed",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-27",
+   "expected_issue": "Loan disbursement delayed",
+   "issue": "Loan disbursement delayed",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "Low",
+   "priority_ok": false,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-28",
+   "expected_issue": "EMI deducted twice or incorrectly",
+   "issue": "EMI deducted twice or incorrectly",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "Medium",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-29",
+   "expected_issue": "Loan closure or NOC not issued",
+   "issue": "Loan closure or NOC not issued",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "Low",
+   "priority_ok": false,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-30",
+   "expected_issue": "Loan interest or foreclosure charge dispute",
+   "issue": "Loan interest or foreclosure charge dispute",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-31",
+   "expected_issue": "Loan recovery agent harassment",
+   "issue": "Loan recovery agent harassment",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "High",
+    "Critical"
+   ],
+   "priority": "Medium",
+   "priority_ok": false,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-32",
+   "expected_issue": "KYC update pending",
+   "issue": "KYC update pending",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-33",
+   "expected_issue": "Account frozen due to KYC",
+   "issue": "Account frozen due to KYC",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "High",
+    "Critical"
+   ],
+   "priority": "High",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-34",
+   "expected_issue": "Account opening delayed",
+   "issue": "Account opening delayed",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-35",
+   "expected_issue": "KYC document rejected",
+   "issue": "KYC document rejected",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-36",
+   "expected_issue": "Mobile app crash or login failure",
+   "issue": "Mobile app crash or login failure",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-37",
+   "expected_issue": "Net banking outage",
+   "issue": "Net banking outage",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "Low",
+   "priority_ok": false,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-38",
+   "expected_issue": "OTP not received",
+   "issue": "OTP not received",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-39",
+   "expected_issue": "Digital profile or password reset issue",
+   "issue": "Digital profile or password reset issue",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-40",
+   "expected_issue": "ATM cash not dispensed but debited",
+   "issue": "ATM cash not dispensed but debited",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "High",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-41",
+   "expected_issue": "ATM partial cash dispensed",
+   "issue": "ATM partial cash dispensed",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "Medium",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-42",
+   "expected_issue": "ATM card captured or out of service",
+   "issue": "ATM card captured or out of service",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-43",
+   "expected_issue": "Minimum balance penalty dispute",
+   "issue": "Minimum balance penalty dispute",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-44",
+   "expected_issue": "Undisclosed service charge",
+   "issue": "Undisclosed service charge",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-45",
+   "expected_issue": "Complaint not resolved or ignored",
+   "issue": "Complaint not resolved or ignored",
+   "issue_ok": true,
+   "sentiment_ok": true,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "Medium",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-46",
+   "expected_issue": "Rude or unhelpful staff",
+   "issue": "Rude or unhelpful staff",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Low",
+    "Medium",
+    "High"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-47",
+   "expected_issue": "Call centre unreachable",
+   "issue": "Call centre unreachable",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Low",
+    "Medium"
+   ],
+   "priority": "Low",
+   "priority_ok": true,
+   "human_review": false
+  },
+  {
+   "id": "GOLD-48",
+   "expected_issue": "Insurance mis-sold with bank product",
+   "issue": "Insurance mis-sold with bank product",
+   "issue_ok": true,
+   "sentiment_ok": false,
+   "expected_priority": [
+    "Medium",
+    "High"
+   ],
+   "priority": "Low",
+   "priority_ok": false,
+   "human_review": false
+  }
+ ]
+}

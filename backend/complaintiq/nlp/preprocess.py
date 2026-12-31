@@ -47,6 +47,9 @@ _REF = re.compile(r"\b(?:CR\d{8}|(?:UTR|RRN|ref(?:erence)?)\D{0,12}[A-Z0-9]*\d{6
 _DAYS = re.compile(r"(?i)\b(\d{1,3})\s*(day|week|month)s?\b")
 _VULN = re.compile(r"(?i)senior citizen|pension|\b(?:old|elderly|late)\s+(?:father|mother|husband|wife|parents)|widow|disab|hospital|medicine|treatment|medical")
 _UNAUTH = re.compile(r"(?i)unauthori[sz]ed|fraud|without my (?:knowledge|permission|consent)|did not (?:do|make|authori[sz]e)|scam|phish|hack|cheated|cloned|sim swap|duplicate sim|not me\b|never approved|neither i nor|shared (?:the )?otp|i have never been there|nobody in my family|asked for the code|intruder|tricked into")
+# The customer handed over (or denies handing over) a secret. "Entered the OTP" is left out because it is a normal step.
+_SECRET = r"(?:otp|pin|cvv|password|passcode|card (?:number|details)|(?:security|verification) code)"
+_SHARED = re.compile(rf"(?i)\b(?:shar(?:ed|ing)|gave|given|told|read out|reading out|disclosed|revealed|handed over|took|passed on)\b[^.!?\n]{{0,40}}\b{_SECRET}\b")
 
 
 def extract(text: str) -> dict:
@@ -55,7 +58,7 @@ def extract(text: str) -> dict:
     days = [int(n) * {"day": 1, "week": 7, "month": 30}[u.lower()] for n, u in _DAYS.findall(text)]
     return {"products": [k for k, p in _PRODUCTS.items() if re.search(p, text, re.I)], "amount": max(amts) if amts else None,
             "references": _REF.findall(text)[:5], "days_mentioned": max(days) if days else None,
-            "unauthorised_indicator": bool(_UNAUTH.search(text)), "vulnerable_indicator": bool(_VULN.search(text))}
+            "unauthorised_indicator": bool(_UNAUTH.search(text) or _SHARED.search(text)), "vulnerable_indicator": bool(_VULN.search(text))}
 
 
 def missing_information(text: str, category: str | None, facts: dict) -> list[str]:
